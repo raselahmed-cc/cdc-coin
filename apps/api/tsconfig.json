@@ -5,6 +5,7 @@
     "moduleResolution": "Node",
     "experimentalDecorators": true,
     "emitDecoratorMetadata": true,
+    "noEmit": false,
     "outDir": "dist",
     "rootDir": "src",
     "types": ["node", "jest"],

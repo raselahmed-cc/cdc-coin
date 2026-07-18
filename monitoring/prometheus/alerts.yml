@@ -1,0 +1,49 @@
+groups:
+  - name: cdc-platform
+    rules:
+      - alert: ApiDown
+        expr: up{job="cdc-api"} == 0
+        for: 1m
+        labels: { severity: critical }
+        annotations:
+          summary: 'CDC API is unreachable'
+          description: 'Prometheus has not been able to scrape the API for 1 minute.'
+
+      - alert: PostgresDown
+        expr: up{job="postgres"} == 0
+        for: 1m
+        labels: { severity: critical }
+        annotations:
+          summary: 'Postgres exporter unreachable'
+          description: 'Either Postgres or its exporter is down.'
+
+      - alert: RedisDown
+        expr: up{job="redis"} == 0
+        for: 1m
+        labels: { severity: critical }
+        annotations:
+          summary: 'Redis exporter unreachable'
+          description: 'Either Redis or its exporter is down.'
+
+      - alert: ApiHighMemory
+        expr: process_resident_memory_bytes{job="cdc-api"} > 900 * 1024 * 1024
+        for: 5m
+        labels: { severity: warning }
+        annotations:
+          summary: 'API process memory is high'
+          description: 'Resident memory has been above 900MB for 5 minutes - check for a leak before it hits the container limit.'
+
+      - alert: HostDiskSpaceLow
+        expr: node_filesystem_avail_bytes{mountpoint="/",fstype!="tmpfs"} / node_filesystem_size_bytes{mountpoint="/",fstype!="tmpfs"} < 0.1
+        for: 10m
+        labels: { severity: warning }
+        annotations:
+          summary: 'Host root filesystem below 10% free'
+          description: 'Backups and log growth are the usual causes - check scripts/backup output and Docker log retention.'
+
+      - alert: HostHighCpu
+        expr: 1 - avg(rate(node_cpu_seconds_total{mode="idle"}[5m])) > 0.9
+        for: 10m
+        labels: { severity: warning }
+        annotations:
+          summary: 'Host CPU above 90% for 10 minutes'

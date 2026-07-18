@@ -16,3 +16,15 @@ out
 apps/contracts/artifacts
 apps/contracts/cache
 apps/contracts/typechain-types
+
+# TLS certs / secrets - never commit real ones
+nginx/certs/*
+!nginx/certs/.gitkeep
+nginx/certbot-www/*
+!nginx/certbot-www/.gitkeep
+*.pem
+*.key
+.env.production
+monitoring/grafana/data
+backups/
+
