@@ -1,0 +1,18 @@
+node_modules
+.next
+.turbo
+dist
+coverage
+out
+*.tsbuildinfo
+.env
+.env.local
+.env.*.local
+!.env.example
+*.log
+.DS_Store
+
+# Hardhat
+apps/contracts/artifacts
+apps/contracts/cache
+apps/contracts/typechain-types

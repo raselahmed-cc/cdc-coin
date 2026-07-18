@@ -1,0 +1,8 @@
+{
+  "name": "@cdc-platform/merchant",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "build": "echo 'Merchant scaffold ready'"
+  }
+}

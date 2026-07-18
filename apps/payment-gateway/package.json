@@ -1,0 +1,8 @@
+{
+  "name": "@cdc-platform/payment-gateway",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "build": "echo 'Payment gateway scaffold ready'"
+  }
+}
